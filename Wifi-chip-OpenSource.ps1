@@ -36,7 +36,7 @@ $Wi_fi_chip = Get-PnpDevice -FriendlyName "(Insert wifi chip name here)"
 
 
 if ($Wi_fi_chip.Status -eq "OK"){ #checks to see if wifi chip is on if it sends a an "OK" status message
-   Write-Output "internet connector works..."
+   Write-Output "internet connector works"
    #Windows popup message
    [System.Windows.MessageBox]::Show("Internet connector works","Message","Ok","Information")
 }
@@ -45,16 +45,18 @@ else{
    it dosen't receive a signal saying that its on. #>
    Write-Output  "Internet connector dosen't work... trying device now"
    Get-PnpDevice -FriendlyName "(Insert wifi chip name here)" | Enable-PnpDevice -Confirm:$true
-   Start-Sleep -Seconds 4 #makes the program wait a bit before trying the "Status" check again
+   Start-Sleep -Seconds 8 #makes the program wait a bit before trying the "Status" check again
  If ($Wi_fi_chip.Status -eq "OK"){ #Second wifi chip status check
    Write-Output "Internet is back up and running :)"
    [System.Windows.MessageBox]::Show("Internet is back up and running :)","Confirmation message","Ok","Information")
  }
  else { <#opens device manager to allow user to try 
    turning it on themselves#>
-   Write-Output "...go to Device manager"
+   Write-Output "...go to Device manager" #debug message
+   [System.Windows.MessageBox]::Show("Wifi chip reboot unsecussful. Opening device manager","error message","Ok","Error")
    Start-Process devmgmt.msc #devmgmt.msc opens up device manager for windows, for other os systems use their app/program name here.
  }
 }
+
 
 
